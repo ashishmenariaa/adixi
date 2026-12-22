@@ -34,7 +34,7 @@ const CoreValues = () => {
           </p>
         </div>
         
-        <div className="values-grid" style={{
+        <div className="g6 values-grid" style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(6, 1fr)',
           gap: 32

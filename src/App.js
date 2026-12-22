@@ -1,42 +1,52 @@
 import React from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import './App.css';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Stats from './components/Stats';
-import About from './components/About';
-import CoreValues from './components/CoreValues';
-import Services from './components/Services';
-import Projects from './components/Projects';
-import Partnerships from './components/Partnerships';
-import WhyAESPL from './components/WhyAESPL';
-import Testimonials from './components/Testimonials';
-import Benefits from './components/Benefits';
-import Careers from './components/Careers';
-import Contact from './components/Contact';
 import Footer from './components/Footer';
-import TrustedBy from './components/TrustedBy';
 import WhatsAppButton from './components/WhatsAppButton';
+import { ScrollToTop } from './lib/nav';
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import ServicesPage from './pages/ServicesPage';
+import ProjectsPage from './pages/ProjectsPage';
+import CareersPage from './pages/CareersPage';
+import ContactPage from './pages/ContactPage';
+import NotFoundPage from './pages/NotFoundPage';
+import PrivacyPage from './pages/PrivacyPage';
+// Testimonials section is off until we have real client reviews (put them in src/data/testimonials.js)
+// import Testimonials from './components/Testimonials';
+
+// Job links first shared as /jobs/AESPL-101 keep working: they move to /careers/AESPL-101 (?src= kept).
+const OldJobLink = () => {
+  const { jobId } = useParams();
+  const { search } = useLocation();
+  return <Navigate to={`/careers/${jobId}${search}`} replace />;
+};
 
 function App() {
   return (
-    <div className="App">
-      <Navbar />
-      <Hero />
-      <TrustedBy />
-      <Stats />
-      <About />
-      <CoreValues />
-      <Services />
-      <Projects />
-      <Partnerships />
-      <WhyAESPL />
-      <Testimonials />
-      <Benefits />
-      <Careers />
-      <Contact />
-      <Footer />
-      <WhatsAppButton />
-    </div>
+    <BrowserRouter>
+      <ScrollToTop />
+      <div className="App">
+        <Navbar />
+        <main className="page">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/careers" element={<CareersPage />} />
+            <Route path="/careers/:jobId" element={<CareersPage />} />
+            <Route path="/jobs/:jobId" element={<OldJobLink />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </main>
+        <Footer />
+        <WhatsAppButton />
+      </div>
+    </BrowserRouter>
   );
 }
 

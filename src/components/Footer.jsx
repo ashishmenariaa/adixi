@@ -1,23 +1,13 @@
 import React from 'react';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Mail, Phone, MapPin, Download } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   const linkStyle = {
-    background: 'none',
-    border: 'none',
     color: '#94a3b8',
     fontSize: 14,
-    cursor: 'pointer',
-    padding: 0,
     textAlign: 'left'
   };
 
@@ -28,7 +18,7 @@ const Footer = () => {
       padding: '80px 40px 32px'
     }}>
       <div style={{ maxWidth: 1400, margin: '0 auto' }}>
-        <div style={{
+        <div className="g4" style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(4, 1fr)',
           gap: 60,
@@ -48,7 +38,6 @@ const Footer = () => {
             </p>
             <div style={{ marginTop: 20, display: 'flex', flexDirection: 'column', gap: 6 }}>
               <p style={{ fontSize: 12, color: '#64748b' }}>GST: 09ABACA6120H1ZZ</p>
-              <p style={{ fontSize: 12, color: '#64748b' }}>Reg: 09ABACA6120H1ZZ</p>
             </div>
           </div>
 
@@ -57,23 +46,23 @@ const Footer = () => {
             <h4 style={{ fontSize: 16, fontWeight: 700, marginBottom: 20 }}>Quick Links</h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {[
-                { label: 'Home', id: 'home' },
-                { label: 'About', id: 'about' },
-                { label: 'Services', id: 'services' },
-                { label: 'Projects', id: 'projects' },
-                { label: 'Partnerships', id: 'partnerships' },
-                { label: 'Careers', id: 'careers' },
-                { label: 'Contact', id: 'contact' }
+                { label: 'Home', to: '/' },
+                { label: 'About', to: '/about' },
+                { label: 'Services', to: '/services' },
+                { label: 'Projects', to: '/projects' },
+                { label: 'Partnerships', to: '/projects' },
+                { label: 'Careers', to: '/careers' },
+                { label: 'Contact', to: '/contact' }
               ].map((link) => (
-                <button
-                  key={link.id}
-                  onClick={() => scrollToSection(link.id)}
-                  style={linkStyle}
+                <Link
+                  key={link.label}
+                  to={link.to}
+                  style={{ ...linkStyle, textDecoration: 'none' }}
                   onMouseOver={(e) => (e.currentTarget.style.color = '#3b82f6')}
                   onMouseOut={(e) => (e.currentTarget.style.color = '#94a3b8')}
                 >
                   {link.label}
-                </button>
+                </Link>
               ))}
             </div>
           </div>
@@ -138,6 +127,7 @@ const Footer = () => {
         <div style={{
           borderTop: '1px solid rgba(255,255,255,0.1)',
           paddingTop: 32,
+          paddingRight: 90,
           display: 'flex',
           justifyContent: 'space-between',
           flexWrap: 'wrap',
@@ -146,11 +136,16 @@ const Footer = () => {
           <p style={{ fontSize: 14, color: '#94a3b8', margin: 0 }}>
             © {currentYear} Adixi Engineering Services Private Limited. All rights reserved.
           </p>
-
-          <div style={{ display: 'flex', gap: 32 }}>
-            <button style={linkStyle}>Privacy Policy</button>
-            <button style={linkStyle}>Terms of Service</button>
+          <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', fontSize: 14 }}>
+            <Link to="/privacy" className="footer-link" style={{ color: '#94a3b8', textDecoration: 'none' }}>
+              Privacy Policy
+            </Link>
+            <a href="/files/ADIXI-Company-Profile.pdf" download="ADIXI-Company-Profile.pdf" className="footer-link"
+              style={{ color: '#94a3b8', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <Download size={14} /> Company Profile (PDF)
+            </a>
           </div>
+
         </div>
       </div>
     </footer>

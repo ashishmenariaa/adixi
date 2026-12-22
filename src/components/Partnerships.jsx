@@ -1,4 +1,5 @@
 import React from 'react';
+import { useGo } from '../lib/nav';
 import { Wrench, Zap, Handshake, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -40,7 +41,9 @@ const partners = [
   }
 ];
 
-const Partnerships = () => (
+const Partnerships = () => {
+  const go = useGo();
+  return (
   <section id="partnerships" style={{ padding: '120px 40px', background: '#f9fafb' }}>
     <div style={{ maxWidth: 1400, margin: '0 auto' }}>
 
@@ -81,7 +84,7 @@ const Partnerships = () => (
       </motion.div>
 
       {/* PARTNER CARDS */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 40, marginBottom: 64 }}>
+      <div className="g2" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 40, marginBottom: 64 }}>
         {partners.map((partner, i) => (
           <motion.div
             key={i}
@@ -90,7 +93,7 @@ const Partnerships = () => (
             whileInView="visible"
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.15 }}
-            whileHover={{ y: -6, boxShadow: '0 24px 48px rgba(0,0,0,0.10)' }}
+            whileHover={{ y: -6, boxShadow: '0 20px 44px rgba(37,99,235,0.18)' }}
             style={{
               background: 'white',
               borderRadius: 24,
@@ -227,7 +230,8 @@ const Partnerships = () => (
         </div>
 
         <a
-          href="#projects"
+          href="/projects"
+          onClick={go('/projects')}
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -248,6 +252,7 @@ const Partnerships = () => (
       </motion.div>
     </div>
   </section>
-);
+  );
+};
 
 export default Partnerships;

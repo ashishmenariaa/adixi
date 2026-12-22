@@ -1,0 +1,27 @@
+[build]
+  command = "npm run build"
+  publish = "build"
+
+# The sitemap script (npm prebuild) needs Node 22 or newer.
+[build.environment]
+  NODE_VERSION = "22"
+
+# Form backends (Careers application, Contact message): see netlify/functions.
+# They need ZOHO_EMAIL and ZOHO_PASSWORD set in Netlify > Site configuration > Environment variables.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Pages (/about, /services, /careers/AESPL-101 ...) are drawn by the React app: any path that is
+# not a real file gets index.html. Files (images, /static) and the form functions are served first.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Local preview with the form functions: `netlify dev` -> http://localhost:8888
+[dev]
+  command = "npm start"
+  targetPort = 3000
+  port = 8888
+  framework = "#custom"

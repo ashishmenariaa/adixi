@@ -1,5 +1,5 @@
 import React from 'react';
-import { Zap, Factory, Waves, Atom, Sun, Droplets, Target, Eye } from 'lucide-react';
+import { Zap, Factory, Waves, Atom, Sun, Droplets, Target, Eye, Download } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const fadeUp = {
@@ -58,7 +58,7 @@ const About = () => (
       </motion.div>
 
       {/* MISSION & VISION */}
-      <motion.div
+      <motion.div className="g2"
         variants={fadeUp}
         initial="hidden"
         whileInView="visible"
@@ -89,7 +89,7 @@ const About = () => (
         ].map((item, i) => (
           <motion.div
             key={i}
-            whileHover={{ y: -4 }}
+            whileHover={{ y: -4, boxShadow: '0 20px 44px rgba(37,99,235,0.18)' }}
             transition={{ duration: 0.25 }}
             style={{
               background: item.bg,
@@ -123,7 +123,7 @@ const About = () => (
       </motion.div>
 
       {/* ABOUT TEXT + INDUSTRIES */}
-      <div style={{
+      <div className="g2" style={{
         display: 'grid',
         gridTemplateColumns: '1fr 1fr',
         gap: 80,
@@ -160,13 +160,25 @@ const About = () => (
             and annual maintenance contracts for thermal, hydro, and industrial plants.
           </p>
 
-          <p style={{ fontSize: 16, color: '#6b7280', lineHeight: 1.8, marginBottom: 40 }}>
+          <p style={{ fontSize: 16, color: '#6b7280', lineHeight: 1.8, marginBottom: 28 }}>
             ISO 9001:2015 certified, with a proven track record in India and internationally,
             and ongoing partnerships with industry leaders like Thermax Limited.
           </p>
 
+          <a href="/files/ADIXI-Company-Profile.pdf" download="ADIXI-Company-Profile.pdf"
+            className="glow-btn"
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 10,
+              background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', color: 'white',
+              padding: '13px 26px', borderRadius: 12, fontWeight: 700, fontSize: 15,
+              textDecoration: 'none', marginBottom: 40,
+              boxShadow: '0 8px 24px rgba(37,99,235,0.28)'
+            }}>
+            <Download size={18} /> Download Company Profile (PDF)
+          </a>
+
           {/* HIGHLIGHTS */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+          <div className="g2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
             {[
               { title: 'ISO 9001:2015', label: 'Certified Quality' },
               { title: 'Pan India', label: 'Service Coverage' },
@@ -175,7 +187,7 @@ const About = () => (
             ].map((item, i) => (
               <motion.div
                 key={i}
-                whileHover={{ y: -4 }}
+                whileHover={{ y: -4, boxShadow: '0 20px 44px rgba(37,99,235,0.18)' }}
                 transition={{ duration: 0.25 }}
                 style={{
                   borderLeft: '4px solid #2563eb',

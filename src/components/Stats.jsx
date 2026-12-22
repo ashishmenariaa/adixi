@@ -10,7 +10,7 @@ const fadeUp = {
 const Stats = () => {
   const stats = [
     { number: '300+', label: 'Skilled Professionals' },
-    { number: '50+', label: 'Projects Completed' },
+    { number: '6+', label: 'Industries Served' },
     { number: 'ISO', label: 'Certified Quality' },
     { number: '24/7', label: 'Support Available' }
   ];
@@ -24,7 +24,7 @@ const Stats = () => {
       }}
     >
       <div style={{ maxWidth: 1400, margin: '0 auto' }}>
-        <motion.div
+        <motion.div className="g4 stats-grid"
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
@@ -39,7 +39,7 @@ const Stats = () => {
           {stats.map((stat, i) => (
             <motion.div
               key={i}
-              whileHover={{ y: -6 }}
+              whileHover={{ y: -6, boxShadow: '0 20px 44px rgba(37,99,235,0.18)' }}
               transition={{ duration: 0.25 }}
               style={{ textAlign: 'center' }}
             >

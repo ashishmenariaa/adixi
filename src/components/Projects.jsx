@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Briefcase, Users, CheckCircle, Clock, Globe } from 'lucide-react';
+import { MapPin, Briefcase, Users, CheckCircle, Clock, Globe, IndianRupee } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const fadeUp = {
@@ -28,8 +28,17 @@ const COMPLETED = [
 
 const ONGOING = [
   {
+    project: 'Boiler Rotary Overhaul',
+    location: 'Sinnar, Maharashtra',
+    scope: 'Overhauling of Boiler Rotary Parts (270 MW)',
+    value: 'Rs. 3.5 Cr',
+    partner: 'Lotusrohtas Infra',
+    international: false,
+    highlights: ['270 MW Unit', 'Boiler Rotary Parts', 'Overhaul & Maintenance']
+  },
+  {
     project: 'Rim Jhim Ispat',
-    location: 'Jhonpur, Uttar Pradesh',
+    location: 'Jaunpur, Uttar Pradesh',
     scope: 'AMC of 60 MW Power Plant',
     partner: 'Thermax Limited',
     international: false,
@@ -52,7 +61,7 @@ const ProjectCard = ({ data, status, delay }) => (
     whileInView="visible"
     viewport={{ once: true }}
     transition={{ duration: 0.5, delay }}
-    whileHover={{ y: -6, boxShadow: '0 24px 48px rgba(0,0,0,0.10)' }}
+    whileHover={{ y: -6, boxShadow: '0 20px 44px rgba(37,99,235,0.18)' }}
     style={{
       background: 'white',
       borderRadius: 20,
@@ -130,6 +139,12 @@ const ProjectCard = ({ data, status, delay }) => (
         <Briefcase size={15} color="#6b7280" style={{ flexShrink: 0, marginTop: 2 }} />
         <span style={{ fontSize: 14, color: '#4b5563' }}>{data.scope}</span>
       </div>
+      {data.value && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <IndianRupee size={15} color="#6b7280" style={{ flexShrink: 0 }} />
+          <span style={{ fontSize: 14, color: '#4b5563' }}>Contract Value: <strong style={{ color: '#111827' }}>{data.value}</strong></span>
+        </div>
+      )}
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <Users size={15} color="#6b7280" style={{ flexShrink: 0 }} />
         <span style={{ fontSize: 14, color: '#2563eb', fontWeight: 600 }}>Partner: {data.partner}</span>
@@ -219,7 +234,7 @@ const Projects = () => (
           <div style={{ flex: 1, height: 1, background: '#e5e7eb' }} />
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 32 }}>
+        <div className="g2" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 32 }}>
           {COMPLETED.map((p, i) => (
             <ProjectCard key={i} data={p} status="completed" delay={i * 0.1} />
           ))}
@@ -250,7 +265,7 @@ const Projects = () => (
           <div style={{ flex: 1, height: 1, background: '#e5e7eb' }} />
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 32 }}>
+        <div className="g2" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 32 }}>
           {ONGOING.map((p, i) => (
             <ProjectCard key={i} data={p} status="ongoing" delay={i * 0.1} />
           ))}

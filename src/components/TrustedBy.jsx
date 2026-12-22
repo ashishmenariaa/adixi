@@ -24,13 +24,18 @@ const partners = [
   },
   {
     name: 'Rim Jhim Ispat',
-    sub: 'Client — Jhonpur, UP',
+    sub: 'Client — Jaunpur, UP',
     accent: '#dc2626'
   },
   {
     name: 'Orient Paper Mill',
     sub: 'Client — Amlai, MP',
     accent: '#0284c7'
+  },
+  {
+    name: 'Lotusrohtas Infra',
+    sub: 'Partner — Sinnar, Maharashtra',
+    accent: '#ea580c'
   },
   {
     name: 'Donglia Cement',

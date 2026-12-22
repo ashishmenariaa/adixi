@@ -195,3 +195,303 @@ img:hover {
   outline: 2px solid #2563eb;
   outline-offset: 2px;
 }
+/* ===== Phone & tablet layout =====
+   Components use inline grid styles; these classes (g2/g3/g4/g6 = number of desktop columns)
+   let them stack on smaller screens. !important is needed to beat the inline styles. */
+html, body { overflow-x: hidden; }
+
+@media (max-width: 1024px) {
+  .g3, .g4 { grid-template-columns: repeat(2, 1fr) !important; }
+  .g6 { grid-template-columns: repeat(3, 1fr) !important; }
+}
+
+@media (max-width: 900px) {
+  .g2 { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .nav-links { display: none !important; }
+}
+
+@media (max-width: 768px) {
+  section {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    padding-top: 72px !important;
+    padding-bottom: 72px !important;
+  }
+  footer { padding-left: 20px !important; padding-right: 20px !important; }
+  .nav-inner { padding: 0 16px !important; }
+  section h2 { font-size: 32px !important; line-height: 1.2 !important; }
+  section h1 { font-size: 40px !important; }
+  /* big white form cards */
+  #contact form, #careers form { width: 100%; }
+  #contact div[style*="padding: 80px"],
+  #careers div[style*="padding: 50px"] { padding: 24px 18px !important; }
+  #contact .g3 > div { padding: 28px 20px !important; }
+}
+
+@media (max-width: 640px) {
+  .g3, .g4 { grid-template-columns: 1fr !important; }
+  .g6 { grid-template-columns: repeat(2, 1fr) !important; }
+  /* the stats band reads better as 2 x 2 */
+  .stats-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 24px !important; }
+}
+
+
+/* ===== Dark theme =====
+   Toggle in the navbar sets <html data-theme="dark">. The components use inline colours, so these
+   rules match the colours as the browser writes them in the style attribute (hex becomes rgb()). */
+html[data-theme="dark"], html[data-theme="dark"] body, html[data-theme="dark"] .App { background: #0b1220 !important; color: #e2e8f0; color-scheme: dark; }
+
+html[data-theme="dark"] section[style*="background: white"],
+html[data-theme="dark"] section[style*="background: rgb(249, 250, 251)"],
+html[data-theme="dark"] section[style*="background: rgb(248, 250, 252)"],
+html[data-theme="dark"] section[style*="background: linear-gradient(135deg, rgb(248, 250, 252)"] {
+  background: #0b1220 !important;
+}
+
+html[data-theme="dark"] section[style*="background: rgb(249, 250, 251)"],
+html[data-theme="dark"] section[style*="background: rgb(248, 250, 252)"] {
+  background: #0e1628 !important;
+}
+
+html[data-theme="dark"] [style*="rgb(240, 247, 255) 0%"] {
+  background: linear-gradient(135deg, #0b1220 0%, #0f1d38 45%, #0b1220 100%) !important;
+}
+
+html[data-theme="dark"] [style*="background: white"]:not(section) {
+  background: #121c30 !important;
+}
+
+html[data-theme="dark"] [style*="background: rgb(249, 250, 251)"]:not(section),
+html[data-theme="dark"] [style*="background: rgb(248, 250, 252)"]:not(section),
+html[data-theme="dark"] [style*="background: rgb(241, 245, 249)"]:not(section),
+html[data-theme="dark"] [style*="background: rgb(250, 250, 250)"]:not(section),
+html[data-theme="dark"] [style*="background: linear-gradient(135deg, rgb(248, 250, 252)"]:not(section),
+html[data-theme="dark"] [style*="background: linear-gradient(135deg, rgb(240, 249, 255)"] {
+  background: #16223a !important;
+}
+
+html[data-theme="dark"] [style*="background: rgb(224, 236, 255)"],
+html[data-theme="dark"] [style*="background: rgb(239, 246, 255)"],
+html[data-theme="dark"] [style*="background: rgb(240, 249, 255)"],
+html[data-theme="dark"] [style*="background: rgb(219, 234, 254)"] {
+  background: rgba(59, 130, 246, 0.16) !important;
+}
+
+html[data-theme="dark"] [style*="background: rgb(236, 253, 245)"],
+html[data-theme="dark"] [style*="background: rgb(240, 253, 244)"] {
+  background: rgba(16, 185, 129, 0.16) !important;
+}
+
+html[data-theme="dark"] [style*="background: rgb(255, 251, 235)"] {
+  background: rgba(245, 158, 11, 0.16) !important;
+}
+
+html[data-theme="dark"] [style*="background: rgb(245, 243, 255)"] {
+  background: rgba(124, 58, 237, 0.18) !important;
+}
+
+html[data-theme="dark"] [style*="background: rgb(254, 242, 242)"] {
+  background: rgba(220, 38, 38, 0.16) !important;
+}
+
+html[data-theme="dark"] [style*="background: rgb(229, 231, 235)"],
+html[data-theme="dark"] [style*="background: rgb(203, 213, 225)"],
+html[data-theme="dark"] [style*="background: rgb(209, 213, 219)"] {
+  background: #334155 !important;
+}
+
+html[data-theme="dark"] [style*="linear-gradient(90deg, white"] {
+  background: linear-gradient(90deg, #0b1220, transparent) !important;
+}
+
+html[data-theme="dark"] [style*="linear-gradient(270deg, white"] {
+  background: linear-gradient(270deg, #0b1220, transparent) !important;
+}
+
+html[data-theme="dark"] nav[style*="background-color: rgba(255, 255, 255"] {
+  background-color: rgba(11, 18, 32, 0.94) !important;
+}
+
+html[data-theme="dark"] [style*="rgb(30, 64, 175)"][style*="padding-box text"] {
+  background-image: linear-gradient(135deg, #93c5fd, #60a5fa) !important;
+}
+
+html[data-theme="dark"] [style*="color: rgb(17, 24, 39)"],
+html[data-theme="dark"] [style*="color: rgb(30, 41, 59)"],
+html[data-theme="dark"] [style*="color: rgb(15, 23, 42)"] {
+  color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] [style*="color: rgb(55, 65, 81)"],
+html[data-theme="dark"] [style*="color: rgb(75, 85, 99)"],
+html[data-theme="dark"] [style*="color: rgb(71, 85, 105)"] {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] [style*="color: rgb(107, 114, 128)"],
+html[data-theme="dark"] [style*="color: rgb(100, 116, 139)"] {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] [style*="color: rgb(30, 64, 175)"] {
+  color: #93c5fd !important;
+}
+
+html[data-theme="dark"] [style*="color: rgb(37, 99, 235)"]:not([style*="background-color: rgb(37, 99, 235)"]) {
+  color: #60a5fa !important;
+}
+
+html[data-theme="dark"] [style*="solid rgb(229, 231, 235)"],
+html[data-theme="dark"] [style*="solid rgb(226, 232, 240)"],
+html[data-theme="dark"] [style*="solid rgb(209, 213, 219)"],
+html[data-theme="dark"] [style*="solid rgb(241, 245, 249)"],
+html[data-theme="dark"] [style*="solid rgb(219, 234, 254)"],
+html[data-theme="dark"] [style*="solid rgb(224, 236, 255)"],
+html[data-theme="dark"] [style*="dashed rgb(203, 213, 245)"] {
+  border-color: #26334d !important;
+}
+
+html[data-theme="dark"] svg[stroke="#6b7280"] {
+  stroke: #94a3b8;
+}
+
+html[data-theme="dark"] svg[stroke="#2563eb"] {
+  stroke: #60a5fa;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: #0b1220 !important; color: #e2e8f0 !important; border-color: #334155 !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #64748b;
+}
+
+html[data-theme="dark"] nav img {
+  background: #fff; border-radius: 12px; padding: 3px;
+}
+
+/* navbar on small phones */
+@media (max-width: 480px) {
+  .brand-title { font-size: 17px !important; }
+  .nav-cta { padding: 10px 14px !important; font-size: 13px !important; }
+  .theme-toggle { width: 38px !important; height: 38px !important; }
+}
+
+/* phones: keep the hero clear of the fixed navbar, keep the brand name on two lines */
+@media (max-width: 768px) {
+  section#home { padding-top: 130px !important; }
+}
+@media (max-width: 480px) {
+  .brand-title { font-size: 16px !important; white-space: nowrap; }
+  .brand-title + div { font-size: 8.5px !important; white-space: nowrap; letter-spacing: 0.6px !important; }
+  .nav-cta { white-space: nowrap; }
+  nav img { width: 40px !important; height: 40px !important; }
+}
+
+/* dark theme: amber notices (closed job link) */
+html[data-theme="dark"] [style*="color: rgb(146, 64, 14)"] { color: #fcd34d !important; }
+html[data-theme="dark"] [style*="solid rgb(253, 230, 138)"] { border-color: rgba(245, 158, 11, 0.4) !important; }
+
+/* ===== Multi-page navigation ===== */
+.nav-link {
+  font-size: 15px;
+  font-weight: 500;
+  color: #475569;
+  text-decoration: none;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.nav-link:hover { color: #2563eb; }
+.nav-link.active { color: #2563eb; font-weight: 700; border-bottom-color: #2563eb; }
+
+.mobile-link {
+  display: block;
+  padding: 14px 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #334155;
+  text-decoration: none;
+  border-radius: 10px;
+}
+.mobile-link.active { color: #2563eb; background: #eff6ff; }
+
+.explore-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.explore-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08); }
+
+/* first section of an inner page starts below the fixed navbar */
+main.page > section:first-child:not(#home) { padding-top: 150px !important; }
+
+@media (max-width: 900px) {
+  .menu-toggle { display: flex !important; }
+}
+@media (max-width: 768px) {
+  main.page > section:first-child:not(#home) { padding-top: 120px !important; }
+}
+@media (max-width: 480px) {
+  .nav-cta { display: none !important; }   /* phones: Careers is in the menu */
+}
+
+html[data-theme="dark"] .nav-link { color: #cbd5e1; }
+html[data-theme="dark"] .nav-link:hover,
+html[data-theme="dark"] .nav-link.active { color: #60a5fa; border-bottom-color: #60a5fa; }
+html[data-theme="dark"] .mobile-link { color: #e2e8f0; }
+html[data-theme="dark"] .mobile-link.active { color: #60a5fa; background: rgba(59, 130, 246, 0.16); }
+html[data-theme="dark"] .mobile-menu { background: #0e1628 !important; border-top-color: #26334d !important; }
+
+/* ---------- Soft glow ---------- */
+.glow-text {
+  filter: drop-shadow(0 0 18px rgba(59, 130, 246, 0.28));
+}
+.glow-card {
+  transition: box-shadow 0.3s ease, transform 0.3s ease !important;
+}
+.glow-card:hover {
+  box-shadow: 0 20px 44px rgba(37, 99, 235, 0.18) !important;
+  transform: translateY(-4px);
+}
+.glow-btn {
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.glow-btn:hover {
+  box-shadow: 0 14px 38px rgba(37, 99, 235, 0.45) !important;
+  transform: translateY(-2px);
+}
+.profile-btn {
+  background: rgba(37, 99, 235, 0.06);
+  border: 2px dashed #bfdbfe;
+}
+.profile-btn:hover {
+  background: rgba(37, 99, 235, 0.10);
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.18);
+}
+.footer-link:hover {
+  color: #60a5fa !important;
+}
+@keyframes waGlow {
+  0%, 100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.40); }
+  50%      { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.40), 0 0 0 10px rgba(37, 211, 102, 0.12); }
+}
+.wa-float {
+  animation: waGlow 2.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-float { animation: none; }
+}
+
+/* dark theme glow */
+html[data-theme="dark"] .glow-text {
+  filter: drop-shadow(0 0 22px rgba(96, 165, 250, 0.45));
+}
+html[data-theme="dark"] .glow-card:hover {
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.35), 0 18px 44px rgba(59, 130, 246, 0.22) !important;
+}
+html[data-theme="dark"] .profile-btn {
+  color: #93c5fd !important;
+  background: rgba(59, 130, 246, 0.10);
+  border-color: rgba(96, 165, 250, 0.45);
+}

@@ -8,7 +8,7 @@ const fadeUp = {
   visible: { opacity: 1, y: 0 }
 };
 
-const NEW_SERVICES = ['BESS Services', 'STP / ETP Services'];
+const NEW_SERVICES = []; // titles to mark with the NEW badge
 
 const Services = () => {
   const [expanded, setExpanded] = useState(null);
@@ -56,7 +56,7 @@ const Services = () => {
         </motion.div>
 
         {/* SERVICES GRID */}
-        <div style={{
+        <div className="g3" style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(3, 1fr)',
           gap: 32
@@ -73,7 +73,7 @@ const Services = () => {
                 whileInView="visible"
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
-                whileHover={{ y: -6, boxShadow: '0 24px 48px rgba(0,0,0,0.09)' }}
+                whileHover={{ y: -6, boxShadow: '0 20px 44px rgba(37,99,235,0.18)' }}
                 style={{
                   background: 'white',
                   borderRadius: 20,
@@ -99,7 +99,7 @@ const Services = () => {
                     borderRadius: 50,
                     letterSpacing: 0.5
                   }}>
-                    NEW 2025-26
+                    NEW
                   </span>
                 )}
 

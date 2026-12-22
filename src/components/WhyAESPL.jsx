@@ -1,4 +1,5 @@
 import React from 'react';
+import { useGo } from '../lib/nav';
 import {
   Users, Globe, Handshake, Lightbulb, Heart, Leaf, ShieldCheck, ArrowRight
 } from 'lucide-react';
@@ -61,7 +62,9 @@ const differentiators = [
   }
 ];
 
-const WhyAESPL = () => (
+const WhyAESPL = () => {
+  const go = useGo();
+  return (
   <section id="why" style={{ padding: '120px 40px', background: 'white' }}>
     <div style={{ maxWidth: 1400, margin: '0 auto' }}>
 
@@ -102,7 +105,7 @@ const WhyAESPL = () => (
       </motion.div>
 
       {/* GRID */}
-      <div style={{
+      <div className="g4" style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(4, 1fr)',
         gap: 28,
@@ -116,7 +119,7 @@ const WhyAESPL = () => (
             whileInView="visible"
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.07 }}
-            whileHover={{ y: -6, boxShadow: '0 20px 40px rgba(0,0,0,0.08)' }}
+            whileHover={{ y: -6, boxShadow: '0 20px 44px rgba(37,99,235,0.18)' }}
             style={{
               background: '#fafafa',
               borderRadius: 18,
@@ -158,13 +161,14 @@ const WhyAESPL = () => (
 
         {/* CTA CARD */}
         <motion.a
-          href="#contact"
+          href="/contact"
+          onClick={go('/contact')}
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.56 }}
-          whileHover={{ y: -6, boxShadow: '0 20px 40px rgba(37,99,235,0.25)' }}
+          whileHover={{ y: -6, boxShadow: '0 20px 48px rgba(37,99,235,0.40)' }}
           style={{
             background: 'linear-gradient(135deg, #1e40af, #3b82f6)',
             borderRadius: 18,
@@ -233,8 +237,7 @@ const WhyAESPL = () => (
         <div style={{ display: 'flex', gap: 48, flexWrap: 'wrap', alignItems: 'center' }}>
           {[
             { label: 'Quality Management', value: 'ISO 9001:2015' },
-            { label: 'GST Registration', value: '09ABACA6120H1ZZ' },
-            { label: 'Reg. No.', value: '09ABACA6120H1ZZ' }
+            { label: 'GST Registration', value: '09ABACA6120H1ZZ' }
           ].map((cert, i) => (
             <div key={i} style={{ textAlign: 'center' }}>
               <p style={{ fontSize: 18, fontWeight: 800, color: '#1e40af' }}>{cert.value}</p>
@@ -245,6 +248,7 @@ const WhyAESPL = () => (
       </motion.div>
     </div>
   </section>
-);
+  );
+};
 
 export default WhyAESPL;

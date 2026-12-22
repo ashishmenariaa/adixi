@@ -31,13 +31,13 @@ const Benefits = () => {
           </p>
         </div>
         
-        <div className="benefits-grid" style={{
+        <div className="g3 benefits-grid" style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(3, 1fr)',
           gap: 40
         }}>
           {benefits.map((benefit, i) => (
-            <div key={i} style={{
+            <div key={i} className="glow-card" style={{
               background: '#f9fafb',
               borderRadius: 20,
               padding: 40,

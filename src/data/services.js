@@ -56,7 +56,7 @@ export const services = [
   {
     icon: Battery,
     title: "BESS Services",
-    description: "Battery Energy Storage System installation, commissioning, and annual maintenance — a 2025-26 added capability for the renewable energy sector.",
+    description: "Battery Energy Storage System installation, commissioning, and annual maintenance for the renewable energy sector.",
     features: [
       "BESS Installation & Pre-Commissioning",
       "Commissioning & System Integration",
@@ -64,7 +64,7 @@ export const services = [
       "Performance Monitoring & Diagnostics",
       "Renewable Energy Plant Support"
     ],
-    details: "Newly added in 2025-26: complete BESS lifecycle support for renewable energy plants requiring reliable energy storage solutions."
+    details: "Complete BESS lifecycle support for renewable energy plants requiring reliable energy storage solutions."
   },
   {
     icon: Droplets,
@@ -77,6 +77,6 @@ export const services = [
       "Equipment Servicing & Consumable Replacement",
       "Regulatory Compliance & Audit Support"
     ],
-    details: "Newly added in 2025-26: STP and ETP annual maintenance services ensuring uninterrupted, compliant plant operation."
+    details: "STP and ETP annual maintenance services ensuring uninterrupted, compliant plant operation."
   }
 ];

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, ArrowRight } from 'lucide-react';
 
 const Contact = () => {
@@ -15,21 +16,28 @@ const Contact = () => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
+  const [sending, setSending] = useState(false);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    // Hidden "website" spam trap (people leave it empty)
+    const website = e.currentTarget.website.value;
 
+    setSending(true);
     try {
-      const response = await fetch('http://localhost:8080/contact', {
+      // Netlify function netlify/functions/contact.mjs: mails it via Zoho to info@adixi.co.in
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify(form)
+        body: JSON.stringify({ ...form, website })
       });
 
-      if (!response.ok) throw new Error();
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || 'Failed to send message');
 
-      alert('Message sent successfully!');
+      alert(result.message || 'Message sent successfully!');
       setForm({
         name: '',
         email: '',
@@ -39,7 +47,10 @@ const Contact = () => {
         message: ''
       });
     } catch (error) {
-      alert('Failed to send message');
+      console.error(error);
+      alert(error.message || 'Failed to send message');
+    } finally {
+      setSending(false);
     }
   };
 
@@ -58,7 +69,7 @@ const Contact = () => {
         </div>
 
         {/* INFO CARDS */}
-        <div style={{
+        <div className="g3" style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(3, 1fr)',
           gap: 40,
@@ -107,7 +118,7 @@ const Contact = () => {
             </h3>
 
             <form onSubmit={handleSubmit}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+              <div className="g2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
                 <Input name="name" label="Your Name *" value={form.name} onChange={handleChange} />
                 <Input name="email" label="Email Address *" value={form.email} onChange={handleChange} />
                 <Input name="phone" label="Phone Number *" value={form.phone} onChange={handleChange} />
@@ -118,7 +129,11 @@ const Contact = () => {
 
               <Textarea name="message" label="Message *" value={form.message} onChange={handleChange} />
 
-              <button type="submit" style={{
+              {/* Spam trap: hidden from people, bots fill it in */}
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
+                style={{ position: 'absolute', left: '-9999px', width: 1, height: 1 }} />
+
+              <button type="submit" disabled={sending} style={{
                 width: '100%',
                 background: 'linear-gradient(135deg,#2563eb,#1d4ed8)',
                 color: 'white',
@@ -131,10 +146,14 @@ const Contact = () => {
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: 10,
-                cursor: 'pointer'
+                cursor: sending ? 'wait' : 'pointer',
+                opacity: sending ? 0.7 : 1
               }}>
-                Send Message <ArrowRight size={18} />
+                {sending ? 'Sending...' : 'Send Message'} <ArrowRight size={18} />
               </button>
+              <p style={{ margin: '12px 0 0', textAlign: 'center', fontSize: 13, color: '#64748b' }}>
+                By sending, you agree to our <Link to="/privacy" style={{ color: '#2563eb' }}>Privacy Policy</Link>.
+              </p>
             </form>
           </div>
         </div>

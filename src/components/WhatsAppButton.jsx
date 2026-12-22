@@ -1,10 +1,15 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 import { MessageCircle } from 'lucide-react';
 
+// Hidden on the Careers pages so job seekers use the form / email instead of WhatsApp.
 const WhatsAppButton = () => {
+  const { pathname } = useLocation();
+  if (/^\/(careers|jobs)(\/|$)/i.test(pathname)) return null;
   return (
     <a 
-      href="https://wa.me/9455950672" 
+      href="https://wa.me/919455950672"
+      className="wa-float"
       target="_blank" 
       rel="noopener noreferrer"
       style={{

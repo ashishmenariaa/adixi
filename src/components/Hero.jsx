@@ -1,5 +1,6 @@
 import React from 'react';
-import { Award, Users, MapPin, Clock, ArrowRight, Shield } from 'lucide-react';
+import { useGo } from '../lib/nav';
+import { Award, Users, MapPin, Clock, ArrowRight, Shield, Download } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const fadeUp = {
@@ -14,7 +15,9 @@ const orbs = [
   { w: 280, h: 280, bottom: '-60px', left: '38%', color: 'rgba(30,64,175,0.08)' }
 ];
 
-const Hero = () => (
+const Hero = () => {
+  const go = useGo();
+  return (
   <section
     id="home"
     style={{
@@ -64,7 +67,7 @@ const Hero = () => (
       pointerEvents: 'none'
     }} />
 
-    <div style={{
+    <div className="g2" style={{
       maxWidth: 1400,
       margin: '0 auto',
       display: 'grid',
@@ -118,7 +121,7 @@ const Hero = () => (
         >
           Engineering Excellence{' '}
           <br />
-          <span style={{
+          <span className="glow-text" style={{
             background: 'linear-gradient(135deg, #1e40af 0%, #3b82f6 100%)',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
@@ -157,8 +160,9 @@ const Hero = () => (
           style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 52 }}
         >
           <motion.a
-            href="#services"
-            whileHover={{ y: -2, boxShadow: '0 16px 32px rgba(37,99,235,0.35)' }}
+            href="/services"
+            onClick={go('/services')}
+            whileHover={{ y: -2, boxShadow: '0 16px 40px rgba(37,99,235,0.45)' }}
             transition={{ duration: 0.2 }}
             style={{
               background: 'linear-gradient(135deg, #2563eb, #1d4ed8)',
@@ -178,7 +182,8 @@ const Hero = () => (
           </motion.a>
 
           <motion.a
-            href="#contact"
+            href="/contact"
+            onClick={go('/contact')}
             whileHover={{ y: -2 }}
             transition={{ duration: 0.2 }}
             style={{
@@ -195,6 +200,27 @@ const Hero = () => (
           >
             Get In Touch
           </motion.a>
+
+          <motion.a
+            href="/files/ADIXI-Company-Profile.pdf"
+            download="ADIXI-Company-Profile.pdf"
+            whileHover={{ y: -2 }}
+            transition={{ duration: 0.2 }}
+            className="profile-btn"
+            style={{
+              color: '#1e40af',
+              padding: '15px 24px',
+              borderRadius: 12,
+              fontWeight: 700,
+              fontSize: 15,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              textDecoration: 'none'
+            }}
+          >
+            <Download size={17} /> Company Profile
+          </motion.a>
         </motion.div>
 
         {/* TRUST INDICATORS */}
@@ -208,7 +234,7 @@ const Hero = () => (
           {[
             { label: 'Thermax Limited', sub: 'Execution Partner' },
             { label: 'Pan India + Intl.', sub: 'Project Reach' },
-            { label: '4 Projects', sub: 'Delivered / Ongoing' }
+            { label: '5 Projects', sub: 'Delivered / Ongoing' }
           ].map((t, i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               {i > 0 && <div style={{ width: 1, height: 32, background: '#cbd5e1' }} />}
@@ -253,7 +279,7 @@ const Hero = () => (
             borderRadius: '50%'
           }} />
 
-          <div style={{
+          <div className="g2" style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(2, 1fr)',
             gap: 20,
@@ -340,6 +366,7 @@ const Hero = () => (
       </motion.div>
     </div>
   </section>
-);
+  );
+};
 
 export default Hero;
