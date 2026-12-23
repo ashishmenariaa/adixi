@@ -7,7 +7,7 @@ const MAP_SRC = 'https://www.google.com/maps?q=' +
 
 const ContactPage = () => {
   usePageMeta('Contact Us',
-    'Contact ADIXI Engineering Services: +91 93358 24291, info@adixi.co.in, Kota Basti, Shakti Nagar, Sonbhadra, UP 231222.');
+    'Contact ADIXI Engineering Services: info@adixi.co.in, Kota Basti, Shakti Nagar, Sonbhadra, UP 231222.');
   return (
     <>
       <Contact />

@@ -95,7 +95,6 @@ const PrivacyPage = () => {
           <p style={{ ...P, margin: 0 }}>
             ADIXI Engineering Services Pvt. Ltd.<br />
             Email: <a href="mailto:info@adixi.co.in" style={{ color: '#2563eb' }}>info@adixi.co.in</a><br />
-            Phone: <a href="tel:+919335824291" style={{ color: '#2563eb' }}>+91 93358 24291</a><br />
             Kota Basti, Shakti Nagar, Sonbhadra, UP – 231222
           </p>
         </div>

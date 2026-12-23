@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Download } from 'lucide-react';
+import { Mail, MapPin, Download } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -102,16 +102,6 @@ const Footer = () => {
               </div>
 
               <div style={{ display: 'flex', gap: 12 }}>
-                <Phone size={18} color="#3b82f6" style={{ flexShrink: 0 }} />
-                <a
-                  href="tel:+919335824291"
-                  style={{ color: '#94a3b8', fontSize: 14, textDecoration: 'none' }}
-                >
-                  +91 93358 24291
-                </a>
-              </div>
-
-              <div style={{ display: 'flex', gap: 12 }}>
                 <MapPin size={18} color="#3b82f6" style={{ flexShrink: 0, marginTop: 2 }} />
                 <p style={{ color: '#94a3b8', fontSize: 14, margin: 0, lineHeight: 1.6 }}>
                   Kota Basti, Shakti Nagar<br />
@@ -127,7 +117,6 @@ const Footer = () => {
         <div style={{
           borderTop: '1px solid rgba(255,255,255,0.1)',
           paddingTop: 32,
-          paddingRight: 90,
           display: 'flex',
           justifyContent: 'space-between',
           flexWrap: 'wrap',

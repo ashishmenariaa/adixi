@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, ArrowRight } from 'lucide-react';
+import { Mail, MapPin, ArrowRight } from 'lucide-react';
 
 const Contact = () => {
   const [form, setForm] = useState({
@@ -69,15 +69,14 @@ const Contact = () => {
         </div>
 
         {/* INFO CARDS */}
-        <div className="g3" style={{
+        <div className="g2" style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(3, 1fr)',
+          gridTemplateColumns: 'repeat(2, 1fr)',
           gap: 40,
           marginBottom: 80
         }}>
           {[
             { icon: <Mail />, title: 'Email Us', value: 'info@adixi.co.in' },
-            { icon: <Phone />, title: 'Call Us', value: '+91 93358 24291' },
             { icon: <MapPin />, title: 'Visit Us', value: 'Kota Basti, Shakti Nagar, Sonbhadra, UP – 231222' }
           ].map((item, i) => (
             <div key={i} style={{

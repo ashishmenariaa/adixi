@@ -3,7 +3,6 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from '
 import './App.css';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import WhatsAppButton from './components/WhatsAppButton';
 import { ScrollToTop } from './lib/nav';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
@@ -44,7 +43,6 @@ function App() {
           </Routes>
         </main>
         <Footer />
-        <WhatsAppButton />
       </div>
     </BrowserRouter>
   );

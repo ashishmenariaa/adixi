@@ -47,4 +47,4 @@ export async function sendMail({ subject, body, replyTo, attachments, to, fromNa
 }
 
 export const FAIL_MESSAGE =
-  'Sorry, we could not send your form right now. Please email us at info@adixi.co.in or call +91 93358 24291.';
+  'Sorry, we could not send your form right now. Please try again later or email us at info@adixi.co.in.';

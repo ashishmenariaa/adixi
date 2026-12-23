@@ -472,16 +472,6 @@ html[data-theme="dark"] .mobile-menu { background: #0e1628 !important; border-to
 .footer-link:hover {
   color: #60a5fa !important;
 }
-@keyframes waGlow {
-  0%, 100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.40); }
-  50%      { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.40), 0 0 0 10px rgba(37, 211, 102, 0.12); }
-}
-.wa-float {
-  animation: waGlow 2.8s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .wa-float { animation: none; }
-}
 
 /* dark theme glow */
 html[data-theme="dark"] .glow-text {
